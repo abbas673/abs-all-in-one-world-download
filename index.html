@@ -17,9 +17,37 @@ main{padding:34px 0 78px}.hero{position:relative;overflow:hidden;display:grid;gr
 </style></head>
 <body>
 <header class="shell topbar"><a class="brand" href="#top" aria-label="ABS All-in-One World home"><span class="logo">ABS</span><span><strong>ABS All-in-One World</strong><small>WATCH · EXPLORE · ENJOY</small></span></a><a class="top-link" href="#highlights">Explore the app</a></header>
-<main class="shell" id="top"><section class="hero"><div class="copy"><span class="eyebrow"><i class="dot"></i> OFFICIAL ANDROID APP</span><h1>More to enjoy.<br>All in one place.</h1><p class="intro">Discover entertainment, games and new experiences with ABS All-in-One World — made to bring more of what you enjoy together.</p><div class="actions"><a class="download" href="https://github.com/abbas673/abs-all-in-one-world-download/releases/download/v1.0.0/app-debug.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> DOWNLOAD FOR ANDROID</a></div><div class="owner">Created &amp; managed by <strong>Abbas</strong></div></div>
+<main class="shell" id="top"><section class="hero"><div class="copy"><span class="eyebrow"><i class="dot"></i> OFFICIAL ANDROID APP</span><h1>More to enjoy.<br>All in one place.</h1><p class="intro">Discover entertainment, games and new experiences with ABS All-in-One World — made to bring more of what you enjoy together.</p><div class="actions"><a class="download" href="https://github.com/abbas673/abs-all-in-one-world-download/releases/latest" id="download-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg> DOWNLOAD FOR ANDROID</a></div><p id="release-status" class="owner" aria-live="polite">Find the latest Android release and download below.</p><div class="owner">Created &amp; managed by <strong>Abbas</strong></div></div>
 <div class="showcase" aria-label="Illustrative app interface preview"><div class="device"><div class="screen"><div class="screen-head"><div class="mini-brand"><span class="mini-logo">ABS</span> ABS WORLD</div><span class="screen-tag">DISCOVER MORE</span></div><div class="screen-title">Your world.<br>Your entertainment.</div><div class="screen-sub">A little something for every moment.</div><div class="tiles"><div class="tile"><span class="tile-icon">▶</span><b>Entertainment</b><small>Watch &amp; explore</small></div><div class="tile"><span class="tile-icon">✦</span><b>Games &amp; Fun</b><small>Play &amp; enjoy</small></div><div class="tile"><span class="tile-icon">▤</span><b>Stories</b><small>Read something new</small></div><div class="tile"><span class="tile-icon">◎</span><b>Discover</b><small>Find more to enjoy</small></div></div><div class="screen-bottom">ONE APP · MORE TO EXPLORE</div></div></div></div></section>
 <section id="highlights"><div class="section-head"><div><h2>Explore more with ABS</h2><p>A collection of experiences, brought together.</p></div></div><div class="highlights"><article class="card"><span class="card-icon">▶</span><h3>Entertainment</h3><p>Explore available entertainment and discover something new to watch.</p></article><article class="card"><span class="card-icon">✦</span><h3>Games &amp; Fun</h3><p>Take a break with games and fun activities in one place.</p></article><article class="card"><span class="card-icon">◎</span><h3>All-in-One Experience</h3><p>Move between different experiences through one Android app.</p></article></div></section>
-<section class="bottom-cta"><div><h2>Ready to explore?</h2><p>Get ABS All-in-One World for Android.</p></div><a class="download" href="https://github.com/abbas673/abs-all-in-one-world-download/releases/download/v1.0.0/app-debug.apk">DOWNLOAD APP</a></section></main>
-<footer class="shell">© 2026 ABS All-in-One World. All rights reserved.</footer>
+<section class="bottom-cta"><div><h2>Ready to explore?</h2><p>Get ABS All-in-One World for Android.</p><p id="release-version" style="font-size:12px;color:#d5e1ed;margin:8px 0 0">Checking latest version…</p></div><a class="download" href="https://github.com/abbas673/abs-all-in-one-world-download/releases/latest" id="download-primary">DOWNLOAD APP</a></section></main>
+<footer class="shell">© 2026 ABS All-in-One World. All rights reserved. · <a href="https://github.com/abbas673/abs-all-in-one-world-download/releases/latest" style="color:#315f91">Release history</a></footer>
+
+<script>
+(()=>{
+ const api='https://api.github.com/repos/abbas673/abs-all-in-one-world-download/releases/latest';
+ const releases='https://github.com/abbas673/abs-all-in-one-world-download/releases/latest';
+ const fallback='https://github.com/abbas673/abs-all-in-one-world-download/releases/latest';
+ const primary=document.getElementById('download-primary');
+ const status=document.getElementById('release-status');
+ const version=document.getElementById('release-version');
+ async function loadLatest(){
+   try{
+     const response=await fetch(api,{headers:{'Accept':'application/vnd.github+json'}});
+     if(!response.ok) throw new Error('Release information is temporarily unavailable.');
+     const release=await response.json();
+     const apk=(release.assets||[]).find(a=>/\.apk$/i.test(a.name));
+     if(!apk) throw new Error('No APK asset was found in the latest release.');
+     if(primary) primary.href=apk.browser_download_url;
+     if(status) status.textContent='Latest version: '+(release.tag_name||release.name||'Available')+' · '+apk.name;
+     if(version) version.textContent='Latest release: '+(release.tag_name||release.name||'Available');
+   }catch(error){
+     if(primary) primary.href=fallback;
+     if(status) status.textContent='Open the latest release to choose the available APK.';
+     if(version) version.textContent='Latest release information is available on GitHub.';
+   }
+ }
+ loadLatest();
+})();
+</script>
 </body></html>
