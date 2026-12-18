@@ -1,1 +1,5 @@
-ABS All-in-One World — Simple landing page update\n\nReplace the existing index.html in the root of the public GitHub Pages repository abs-all-in-one-world-download with this index.html. Keep the repository public and the source-code repository private. Commit the change to the main branch.\n
+ABS All-in-One World — Premium Landing Page Update
+
+Upload the included index.html to the ROOT of the public download repository and replace the existing index.html. Keep the repository private-source separation unchanged. Do not delete README.md or release assets.
+
+The Android download buttons point to the existing v1.0.0 app-debug.apk release.
